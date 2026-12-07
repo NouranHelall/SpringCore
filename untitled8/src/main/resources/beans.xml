@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <bean id="studentBeanPostProcessor"
+          class="org.example.StudentBeanPostProcessor"/>
+
+    <bean id="studentRepository"
+          class="org.example.StudentRepository"/>
+
+    <bean id="studentService"
+          class="org.example.StudentService"
+          init-method="customInit"
+          destroy-method="customDestroy">
+
+        <constructor-arg ref="studentRepository"/>
+
+    </bean>
+
+    <bean id="studentController"
+          class="org.example.StudentController">
+
+        <constructor-arg ref="studentService"/>
+
+    </bean>
+
+    <bean id="emailMessageSender"
+          class="org.example.EmailMessageSender"/>
+
+    <bean id="smsMessageSender"
+          class="org.example.SmsMessageSender"/>
+
+    <bean id="messageService"
+          class="org.example.MessageService"/>
+
+</beans>
+
